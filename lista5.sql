@@ -43,5 +43,15 @@ RIGHT JOIN city AS c USING (city_id)
 WHERE a.address IS NULL;
 
 --8--
-SELECT c.country JOIN city
-address AS a ON a.address_id = cu.address_id JOIN 
+SELECT 
+    co.country AS kraj, 
+    COUNT(cu.customer_id) AS liczba_klientow
+FROM customer AS cu
+JOIN address AS a ON cu.address_id = a.address_id
+JOIN city AS ci ON a.city_id = ci.city_id
+JOIN country AS co ON ci.country_id = co.country_id
+GROUP BY co.country_id, co.country
+ORDER BY liczba_klientow DESC;
+
+--9--
+SELECT COUNT()
